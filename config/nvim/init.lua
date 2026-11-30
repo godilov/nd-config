@@ -100,8 +100,9 @@ require 'config.colors'.set_treesitter_hls()
 
 vim.pack.add {
     { src = 'https://github.com/neovim/nvim-lspconfig.git' },
-    { src = 'https://github.com/nvim-mini/mini.nvim.git',  version = 'stable' },
+    { src = 'https://github.com/nvim-mini/mini.nvim.git',          version = 'stable' },
     { src = 'https://github.com/stevearc/conform.nvim.git' },
+    { src = 'https://github.com/chomosuke/typst-preview.nvim.git', version = 'v1.*' },
 }
 
 local icons       = require 'mini.icons'

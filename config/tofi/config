@@ -2,6 +2,7 @@ font = Fira Code Nerd Font Mono
 font-size = 20
 
 fuzzy-match = true
+history = false
 
 result-spacing = 4
 num-results = 12
