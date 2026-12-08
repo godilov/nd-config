@@ -7,12 +7,14 @@ vim.lsp.enable {
     'wgsl_analyzer',
     'rust_analyzer',
     'clangd',
+    'hls',
     'solidity_ls_nomicfoundation',
     'postgres_lsp',
 
     'bashls',
     'lua_ls',
     'buf_ls',
+    'kdl_lsp',
 
     'denols',
     'biome',
@@ -22,7 +24,6 @@ vim.lsp.enable {
     'yamlls',
     'marksman',
     'tinymist',
-    'hyprls',
 }
 
 vim.lsp.config('rust_analyzer', {

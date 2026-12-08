@@ -23,4 +23,4 @@ export VDPAU_DRIVER=radeonsi
 
 export RIPGREP_CONFIG_PATH=~/.config/ripgreprc
 
-eval $(ssh-agent -t 15m)
+export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"

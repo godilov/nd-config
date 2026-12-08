@@ -48,6 +48,8 @@ minikube
 kind
 helm
 
+kdl-lsp
+haskell-language-server
 yaml-language-server
 bash-language-server
 lua-language-server
