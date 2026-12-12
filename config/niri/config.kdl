@@ -7,6 +7,14 @@ spawn-at-startup "mako"
 
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+
+prefer-no-csd
+
+hotkey-overlay {
+    skip-at-startup
+}
+
 input {
     keyboard {
         xkb {
@@ -52,13 +60,15 @@ layout {
     center-focused-column "on-overflow"
 
     preset-column-widths {
-        proportion 1.0
-        proportion 0.5
+        proportion 0.25
+        proportion 0.50
+        proportion 1.00
     }
 
     preset-window-heights {
-        proportion 1.0
-        proportion 0.5
+        proportion 0.25
+        proportion 0.50
+        proportion 1.00
     }
 
     default-column-width { proportion 0.5; }
@@ -70,16 +80,9 @@ layout {
 
         active-color   "#FFBF80"
         inactive-color "#331A00"
+        urgent-color   "#FF8080"
     }
 }
-
-prefer-no-csd
-
-hotkey-overlay {
-    skip-at-startup
-}
-
-screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
 
 binds {
     Mod+1 repeat=false { spawn "alacritty" "-e" "yazi"; }
@@ -95,10 +98,10 @@ binds {
 
     Mod+Q repeat=false { close-window; }
     Mod+W repeat=false { maximize-window-to-edges; }
-    Mod+A repeat=false { switch-preset-column-width; }
-    Mod+D repeat=false { switch-preset-window-height; }
-
     Mod+E repeat=false { toggle-column-tabbed-display; }
+
+    Mod+Shift+W repeat=false { switch-preset-column-width; }
+    Mod+Shift+S repeat=false { switch-preset-window-height; }
 
     Mod+Tab { focus-workspace-previous; }
 
@@ -132,19 +135,19 @@ binds {
     Mod+Ctrl+Alt+Shift+K { move-workspace-to-monitor-up; }
     Mod+Ctrl+Alt+Shift+L { move-workspace-to-monitor-right; }
 
-    Mod+WheelScrollLeft        cooldown-ms=100 { focus-column-left; }
-    Mod+WheelScrollDown        cooldown-ms=100 { focus-column-right; }
-    Mod+WheelScrollUp          cooldown-ms=100 { focus-column-left; }
-    Mod+WheelScrollRight       cooldown-ms=100 { focus-column-right; }
-    Mod+Shift+WheelScrollLeft  cooldown-ms=100 { move-column-left; }
-    Mod+Shift+WheelScrollDown  cooldown-ms=100 { move-column-right; }
-    Mod+Shift+WheelScrollUp    cooldown-ms=100 { move-column-left; }
-    Mod+Shift+WheelScrollRight cooldown-ms=100 { move-column-right; }
+    Mod+WheelScrollLeft        { focus-column-left; }
+    Mod+WheelScrollDown        { focus-column-right; }
+    Mod+WheelScrollUp          { focus-column-left; }
+    Mod+WheelScrollRight       { focus-column-right; }
+    Mod+Shift+WheelScrollLeft  { move-column-left; }
+    Mod+Shift+WheelScrollDown  { move-column-right; }
+    Mod+Shift+WheelScrollUp    { move-column-left; }
+    Mod+Shift+WheelScrollRight { move-column-right; }
 
-    Mod+Alt+WheelScrollDown       cooldown-ms=100 { focus-workspace-down; }
-    Mod+Alt+WheelScrollUp         cooldown-ms=100 { focus-workspace-up; }
-    Mod+Alt+Shift+WheelScrollDown cooldown-ms=100 { move-workspace-down; }
-    Mod+Alt+Shift+WheelScrollUp   cooldown-ms=100 { move-workspace-up; }
+    Mod+Alt+WheelScrollDown       { focus-workspace-down; }
+    Mod+Alt+WheelScrollUp         { focus-workspace-up; }
+    Mod+Alt+Shift+WheelScrollDown { move-workspace-down; }
+    Mod+Alt+Shift+WheelScrollUp   { move-workspace-up; }
 
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
