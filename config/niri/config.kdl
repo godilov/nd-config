@@ -33,67 +33,95 @@ input {
     }
 
     focus-follows-mouse
+    warp-mouse-to-focus
 }
 
 output "eDP-1" {
     scale 1.6
+    mode "3200x2000@165.001"
     position x=0 y=0
     variable-refresh-rate
     focus-at-startup
 }
 
 layout {
-    gaps 16
+    gaps 8
+
+    always-center-single-column
 
     center-focused-column "on-overflow"
 
     preset-column-widths {
-        proportion 0.33333
+        proportion 1.0
         proportion 0.5
-        proportion 0.66667
     }
 
-    default-column-width {}
+    preset-window-heights {
+        proportion 1.0
+        proportion 0.5
+    }
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring { off; }
+
+    border {
+        width 1
+
+        active-color   "#FFBF80"
+        inactive-color "#331A00"
+    }
 }
 
 prefer-no-csd
 
+hotkey-overlay {
+    skip-at-startup
+}
+
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
 
 binds {
-    Mod {
-        release { toggle-overview; }
-    }
+    Mod+1 repeat=false { spawn "alacritty" "-e" "yazi"; }
+    Mod+2 repeat=false { spawn "alacritty" "-e" "nvim"; }
+    Mod+3 repeat=false { spawn "brave"; }
+    Mod+4 repeat=false { spawn "Telegram"; }
 
-    Mod+X { spawn "alacritty"; }
-    Mod+S { spawn "fuzzel"; }
+    Mod+X      repeat=false { spawn "alacritty"; }
+    Mod+Escape repeat=false { spawn "alacritty" "-e" "btop"; }
+    Mod+Return repeat=false { spawn "fuzzel"; }
+
+    Mod+Ctrl+Alt+Q { quit; }
 
     Mod+Q repeat=false { close-window; }
+    Mod+W repeat=false { maximize-window-to-edges; }
+    Mod+A repeat=false { switch-preset-column-width; }
+    Mod+D repeat=false { switch-preset-window-height; }
 
-    Mod+W { toggle-column-tabbed-display; }
+    Mod+E repeat=false { toggle-column-tabbed-display; }
 
     Mod+Tab { focus-workspace-previous; }
 
-    Mod      +H { focus-column-left; }
-    Mod      +J { focus-window-down; }
-    Mod      +K { focus-window-up; }
-    Mod      +L { focus-column-right; }
+    Mod+H       { focus-column-left; }
+    Mod+J       { focus-window-down; }
+    Mod+K       { focus-window-up; }
+    Mod+L       { focus-column-right; }
     Mod+Shift+H { move-column-left; }
     Mod+Shift+J { move-window-down; }
     Mod+Shift+K { move-window-up; }
     Mod+Shift+L { move-column-right; }
 
-    Mod+Ctrl      +H { focus-monitor-left; }
-    Mod+Ctrl      +J { focus-monitor-down; }
-    Mod+Ctrl      +K { focus-monitor-up; }
-    Mod+Ctrl      +L { focus-monitor-right; }
+    Mod+Ctrl+H       { focus-monitor-left; }
+    Mod+Ctrl+J       { focus-monitor-down; }
+    Mod+Ctrl+K       { focus-monitor-up; }
+    Mod+Ctrl+L       { focus-monitor-right; }
     Mod+Ctrl+Shift+H { move-column-to-monitor-left; }
     Mod+Ctrl+Shift+J { move-column-to-monitor-down; }
     Mod+Ctrl+Shift+K { move-column-to-monitor-up; }
     Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
 
-    Mod+Alt      +J { focus-workspace-down; }
-    Mod+Alt      +K { focus-workspace-up; }
+    Mod+Alt+J       { focus-workspace-down; }
+    Mod+Alt+K       { focus-workspace-up; }
     Mod+Alt+Shift+H { move-workspace-up; }
     Mod+Alt+Shift+J { move-column-to-workspace-down; }
     Mod+Alt+Shift+K { move-column-to-workspace-up; }
@@ -104,53 +132,22 @@ binds {
     Mod+Ctrl+Alt+Shift+K { move-workspace-to-monitor-up; }
     Mod+Ctrl+Alt+Shift+L { move-workspace-to-monitor-right; }
 
-    Mod      +WheelScrollLeft  cooldown-ms=100 { focus-column-left; }
-    Mod      +WheelScrollDown  cooldown-ms=100 { focus-column-right; }
-    Mod      +WheelScrollUp    cooldown-ms=100 { focus-column-left; }
-    Mod      +WheelScrollRight cooldown-ms=100 { focus-column-right; }
+    Mod+WheelScrollLeft        cooldown-ms=100 { focus-column-left; }
+    Mod+WheelScrollDown        cooldown-ms=100 { focus-column-right; }
+    Mod+WheelScrollUp          cooldown-ms=100 { focus-column-left; }
+    Mod+WheelScrollRight       cooldown-ms=100 { focus-column-right; }
     Mod+Shift+WheelScrollLeft  cooldown-ms=100 { move-column-left; }
     Mod+Shift+WheelScrollDown  cooldown-ms=100 { move-column-right; }
     Mod+Shift+WheelScrollUp    cooldown-ms=100 { move-column-left; }
     Mod+Shift+WheelScrollRight cooldown-ms=100 { move-column-right; }
 
-    Mod+Alt      +WheelScrollDown cooldown-ms=100 { focus-workspace-down; }
-    Mod+Alt      +WheelScrollUp   cooldown-ms=100 { focus-workspace-up; }
+    Mod+Alt+WheelScrollDown       cooldown-ms=100 { focus-workspace-down; }
+    Mod+Alt+WheelScrollUp         cooldown-ms=100 { focus-workspace-up; }
     Mod+Alt+Shift+WheelScrollDown cooldown-ms=100 { move-workspace-down; }
     Mod+Alt+Shift+WheelScrollUp   cooldown-ms=100 { move-workspace-up; }
 
-    Mod+TouchpadScrollLeft  { focus-column-right; }
-    Mod+TouchpadScrollDown  { focus-workspace-up; }
-    Mod+TouchpadScrollUp    { focus-workspace-down; }
-    Mod+TouchpadScrollRight { focus-column-left; }
-
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
-
-    // Cycle through widths set in preset-column-widths.
-    Mod+R { switch-preset-column-width; }
-    // Cycling through the presets in reverse order is also possible.
-    Mod+Shift+R { switch-preset-column-width-back; }
-
-    Mod+Ctrl+Shift+R { switch-preset-window-height; }
-    Mod+Ctrl+R { reset-window-height; }
-
-    Mod+F { maximize-column; }
-    Mod+Shift+F { fullscreen-window; }
-
-    // While maximize-column leaves gaps and borders around the window,
-    // maximize-window-to-edges doesn't: the window expands to the edges of the screen.
-    // This bind corresponds to normal window maximizing,
-    // e.g. by double-clicking on the titlebar.
-    Mod+M { maximize-window-to-edges; }
-
-    // Expand the focused column to space not taken up by other fully visible columns.
-    // Makes the column "fill the rest of the space".
-    Mod+Ctrl+F { expand-column-to-available-width; }
-
-    Mod+C { center-column; }
-
-    // Center all fully visible columns on screen.
-    Mod+Ctrl+C { center-visible-columns; }
 
     Print      { screenshot; }
     Alt+Print  { screenshot-screen; }
@@ -167,10 +164,8 @@ binds {
     XF86AudioPrev         allow-when-locked=true { spawn "playerctl" "previous"; }
     XF86AudioNext         allow-when-locked=true { spawn "playerctl" "next"; }
 
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%+"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
-    XF86KbdBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--device=*::kbd_backlight" "set" "+10%"; }
+    XF86KbdBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--device=*::kbd_backlight" "set" "10%+"; }
     XF86KbdBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--device=*::kbd_backlight" "set" "10%-"; }
-
-    XF86TouchpadToggle repeat=false { toggle-touchpad; }
 }

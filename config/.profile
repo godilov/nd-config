@@ -1,5 +1,4 @@
 export XCURSOR_SIZE=24
-export XCURSOR_THEME=Bibata-Original-Classic
 export GTK_THEME=Orchis-Dark
 export GTK_ICON_THEME=Papirus-Dark
 
