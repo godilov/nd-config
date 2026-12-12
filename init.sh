@@ -185,7 +185,7 @@ init-config() {
     ensure-deps
 
     link-arr "$CONFIG" ~/.config alacritty.toml batsignal brave-flags.conf ripgreprc starship.toml
-    link-arr "$CONFIG" ~/.config bat btop dunst hypr mpd mpv niri nvim yazi
+    link-arr "$CONFIG" ~/.config bat btop dunst mpd mpv niri nvim yazi
     link-arr "$CONFIG" ~/.config retroarch MangoHud gamemode.ini
     link-arr "$CONFIG" ~ .gitconfig
 

@@ -11,11 +11,13 @@ rustup
 lua
 luajit
 luarocks
-go
-zig
 ghc
 ghc-libs
+cabal-install
+stack
 python
+zig
+go
 
 base-devel
 vulkan-devel
