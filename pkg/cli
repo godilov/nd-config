@@ -11,10 +11,10 @@ typst
 
 fd
 fzf
+duf
 eza
 bat
 file
-yazi
 tree
 ripgrep
 jujutsu
@@ -22,15 +22,14 @@ graphviz
 imagemagick
 ueberzug
 chafa
-7zip
 macchina
-
-duf
-btop
-batsignal
-brightnessctl
-chrony
+chezmoi
 rsync
+age
+7zip
+
+btop
+yazi
 wev
 
 fwupd
@@ -42,6 +41,9 @@ cpupower
 usbutils
 nvme-cli
 upower
+batsignal
+brightnessctl
+chrony
 
 udisks2
 udiskie

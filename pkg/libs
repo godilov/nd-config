@@ -17,6 +17,7 @@ pipewire-alsa
 pipewire-pulse
 pipewire-jack
 wireplumber
+playerctl
 
 bluez
 bluez-utils

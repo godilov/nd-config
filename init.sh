@@ -1,7 +1,6 @@
 #!/bin/bash
 
 DIR=$(pwd)
-APPS=$DIR/apps
 DEPS=$DIR/deps
 CONFIG=$DIR/config
 
@@ -186,17 +185,13 @@ init-config() {
     ensure-deps
 
     link-arr "$CONFIG" ~/.config alacritty.toml batsignal brave-flags.conf ripgreprc starship.toml
-    link-arr "$CONFIG" ~/.config bat btop dunst eww hypr mpd mpv nvim yazi
+    link-arr "$CONFIG" ~/.config bat btop dunst hypr mpd mpv niri nvim yazi
     link-arr "$CONFIG" ~/.config retroarch MangoHud gamemode.ini
     link-arr "$CONFIG" ~ .gitconfig
 
     link "$DEPS"/omz ~/.zsh
     link "$CONFIG"/.zshrc ~/.zshrc
     link "$CONFIG"/.profile ~/.zprofile
-}
-
-init-apps() {
-    link-arr "$APPS" ~/.local/share/applications nvim.desktop yazi.desktop btop.desktop
 }
 
 init-groups() {
@@ -211,7 +206,6 @@ for arg in "$@"; do
         init-crypto
 
         init-config
-        init-apps
         init-groups
         ;;
     "pkg")
@@ -236,9 +230,6 @@ for arg in "$@"; do
         ;;
     "config")
         init-config
-        ;;
-    "apps")
-        init-apps
         ;;
     "groups")
         init-groups
