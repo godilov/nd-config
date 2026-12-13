@@ -1,7 +1,7 @@
-export XCURSOR_SIZE=24
 export GTK_THEME=Orchis-Dark
 export GTK_ICON_THEME=Papirus-Dark
 
+export TERMINAL=alacritty
 export EDITOR=nvim
 export VISUAL=nvim
 export PAGER=bat
