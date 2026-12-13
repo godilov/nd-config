@@ -8,9 +8,6 @@ perf
 valgrind
 
 rustup
-lua
-luajit
-luarocks
 ghc
 ghc-libs
 cabal-install
@@ -18,6 +15,11 @@ stack
 python
 zig
 go
+lua
+luajit
+luarocks
+dotnet-sdk
+dotnet-runtime
 
 base-devel
 vulkan-devel
