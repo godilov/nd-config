@@ -219,10 +219,10 @@ require 'conform'.setup {
 }
 
 local keymaps = {
-    { 'n', '<A-H>',       '<CMD>bprev<CR>',                                                        { noremap = true, desc = 'Buffer Previous' } },
-    { 'n', '<A-J>',       '<CMD>bdelete<CR>',                                                      { noremap = true, desc = 'Buffer Delete' } },
-    { 'n', '<A-K>',       '<CMD>enew<CR>',                                                         { noremap = true, desc = 'Buffer Create' } },
-    { 'n', '<A-L>',       '<CMD>bnext<CR>',                                                        { noremap = true, desc = 'Buffer Next' } },
+    { 'n', '<A-h>',       '<CMD>bprev<CR>',                                                        { noremap = true, desc = 'Buffer Previous' } },
+    { 'n', '<A-j>',       '<CMD>bdelete<CR>',                                                      { noremap = true, desc = 'Buffer Delete' } },
+    { 'n', '<A-k>',       '<CMD>enew<CR>',                                                         { noremap = true, desc = 'Buffer Create' } },
+    { 'n', '<A-l>',       '<CMD>bnext<CR>',                                                        { noremap = true, desc = 'Buffer Next' } },
 
     { 'n', '<Leader>sf',  '<CMD>Pick files<CR>',                                                   { noremap = true, desc = 'Search Files' } },
     { 'n', '<Leader>se',  '<CMD>Pick explorer<CR>',                                                { noremap = true, desc = 'Search Explorer' } },
