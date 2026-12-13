@@ -97,6 +97,9 @@ binds {
     Mod+Escape repeat=false { spawn "alacritty" "-e" "btop"; }
     Mod+Return repeat=false { spawn "fuzzel"; }
 
+    Mod+Z repeat=false { spawn-sh "~/Development/ndconfig/shell/power.sh"; }
+    Mod+X repeat=false { spawn-sh "~/Development/ndconfig/shell/pass.sh"; }
+
     Mod+Ctrl+Alt+Q { quit; }
 
     Mod+Q repeat=false { close-window; }
