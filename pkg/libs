@@ -3,7 +3,6 @@ wayland-protocols
 wl-clipboard
 
 gstreamer
-gstreamer-vaapi
 gst-libav
 gst-plugins-base
 gst-plugins-good

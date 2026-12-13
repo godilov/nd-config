@@ -66,15 +66,11 @@ install-pkg() {
 
     args="-S --needed $(cat "$1" | grep -E --color=never "^[a-zA-Z0-9_-]+$")"
 
-    if command -v paru &>/dev/null; then
-        paru "$args"
-    else
-        sudo pacman "$args"
-    fi
+    sudo pacman $args
 }
 
 init-pkg() {
-    cat pkg/init pkg/libs pkg/dev pkg/cli pkg/env pkg/apps >pkg/all
+    cat pkg/init pkg/libs pkg/dev pkg/cli pkg/env >pkg/all
 
     install-pkg pkg/all
 }
@@ -102,6 +98,31 @@ init-dev() {
     cargo install --git https://github.com/wgsl-analyzer/wgsl-analyzer wgsl-analyzer
 
     go install github.com/docker/docker-language-server/cmd/docker-language-server@latest
+}
+
+init-crypto() {
+    curl --proto '=https' -L https://foundry.paradigm.xyz | bash
+    curl --proto '=https' -L https://release.anza.xyz/stable/install | bash
+    curl --proto '=https' -L https://risczero.com/install | bash
+    cargo install --git https://github.com/coral-xyz/anchor avm --force
+
+    foundryup
+    avm install latest
+    avm use latest
+
+    asdf plugin add scarb
+    asdf plugin add starknet-foundry
+    asdf plugin add starknet-devnet
+
+    asdf install scarb latest
+    asdf install starknet-foundry latest
+    asdf install starknet-devnet latest
+
+    asdf set -u scarb latest
+    asdf set -u starknet-foundry latest
+    asdf set -u starknet-devnet latest
+
+    rzup install
 }
 
 init-treesitter() {
@@ -156,31 +177,6 @@ init-treesitter-parser() {
         rm -rf "$dir"
 }
 
-init-crypto() {
-    curl --proto '=https' -L https://foundry.paradigm.xyz | bash
-    curl --proto '=https' -L https://release.anza.xyz/stable/install | bash
-    curl --proto '=https' -L https://risczero.com/install | bash
-    cargo install --git https://github.com/coral-xyz/anchor avm --force
-
-    foundryup
-    avm install latest
-    avm use latest
-
-    asdf plugin add scarb
-    asdf plugin add starknet-foundry
-    asdf plugin add starknet-devnet
-
-    asdf install scarb latest
-    asdf install starknet-foundry latest
-    asdf install starknet-devnet latest
-
-    asdf set -u scarb latest
-    asdf set -u starknet-foundry latest
-    asdf set -u starknet-devnet latest
-
-    rzup install
-}
-
 init-config() {
     ensure-deps
 
@@ -210,17 +206,15 @@ for arg in "$@"; do
         ;;
     "pkg")
         init-pkg
-        init-dev
-        init-crypto
         ;;
     "dev")
         init-dev
         ;;
-    "treesitter")
-        init-treesitter
-        ;;
     "crypto")
         init-crypto
+        ;;
+    "treesitter")
+        init-treesitter
         ;;
     "amd")
         install-pkg pkg/hw_amd
@@ -256,7 +250,7 @@ for arg in "$@"; do
         sudo reflector --sort rate --threads 128 --fastest 128 --latest 1024 --protocol https --save /etc/pacman.d/mirrorlist
         ;;
     "diff")
-        cat pkg/init pkg/libs pkg/dev pkg/cli pkg/env pkg/apps pkg/aur | grep -E --color=never "^[a-zA-Z0-9_-]+$" | sort >pkg/all.diff1
+        cat pkg/init pkg/libs pkg/dev pkg/cli pkg/env pkg/aur | grep -E --color=never "^[a-zA-Z0-9_-]+$" | sort >pkg/all.diff1
 
         pacman -Qeq >pkg/all.diff2
 
@@ -265,7 +259,7 @@ for arg in "$@"; do
         rm pkg/all.diff1 pkg/all.diff2
         ;;
     *)
-        echo "No args"
+        echo "Args expected: all, pkg, dev, crypto, treesitter, amd, nvidia, config, groups, services, reflector, diff."
         ;;
     esac
 done
