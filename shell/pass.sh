@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 FILE=$(fd -t f '^[a-zA-Z0-9]*\.gpg$' ~/.password-store | sed -E "s/^.*password-store\/([a-zA-Z0-9/]+)\.gpg/\1/g" | fuzzel --dmenu)
 

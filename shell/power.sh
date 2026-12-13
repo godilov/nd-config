@@ -1,26 +1,22 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-ACTIONS=(
-    "Lock"
-    "Suspend"
-    "Reboot"
-    "Shutdown"
-)
+source "$(dirname "${BASH_SOURCE[0]}")/selects.sh"
 
-ACTION=$(printf '%s\n' "${ACTIONS[@]}" | fuzzel --dmenu)
-
-case $ACTION in
-"Lock")
+case $(selects "Lock" "Suspend" "Reboot" "Shutdown" "Quit") in
+Lock)
     swaylock -f
     ;;
-"Suspend")
+Suspend)
     systemctl suspend
     ;;
-"Reboot")
+Reboot)
     systemctl reboot
     ;;
-"Shutdown")
+Shutdown)
     systemctl poweroff
+    ;;
+Quit)
+    niri msg action quit
     ;;
 *)
     exit 0
