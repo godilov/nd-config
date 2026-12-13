@@ -1,5 +1,3 @@
-scc-bin
-
 solidity-bin
 solidity-language-server
 glsl_analyzer-bin
@@ -9,7 +7,5 @@ asdf-vm
 radicle-bin
 radicle-cli-bin
 radicle-node-bin
-
-nordvpn-bin
 
 all-repository-fonts

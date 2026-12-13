@@ -13,3 +13,11 @@ xdg-desktop-portal
 xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
 xwayland-satellite
+
+libretro
+retroarch
+retroarch-assets-xmb
+retroarch-assets-ozone
+gamemode
+gamescope
+mangohud

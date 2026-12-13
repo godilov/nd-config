@@ -195,7 +195,7 @@ init-config() {
 }
 
 init-groups() {
-    sudo usermod -aG wheel docker nordvpn "$(whoami)"
+    sudo usermod -aG wheel docker nordvpn gamemode "$(whoami)"
 }
 
 for arg in "$@"; do

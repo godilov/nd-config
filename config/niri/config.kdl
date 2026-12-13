@@ -91,20 +91,18 @@ binds {
     Mod+4 repeat=false { spawn "brave"; }
     Mod+5 repeat=false { spawn "Telegram"; }
 
-    Mod+X      repeat=false { spawn "alacritty"; }
+    Mod+Tab    repeat=false { spawn "alacritty"; }
     Mod+Escape repeat=false { spawn "alacritty" "-e" "btop"; }
     Mod+Return repeat=false { spawn "fuzzel"; }
 
     Mod+Ctrl+Alt+Q { quit; }
 
     Mod+Q repeat=false { close-window; }
-    Mod+W repeat=false { maximize-window-to-edges; }
+    Mod+W repeat=false { switch-preset-column-width; }
+    Mod+S repeat=false { switch-preset-window-height; }
     Mod+E repeat=false { toggle-column-tabbed-display; }
 
-    Mod+Shift+W repeat=false { switch-preset-column-width; }
-    Mod+Shift+S repeat=false { switch-preset-window-height; }
-
-    Mod+Tab { focus-workspace-previous; }
+    Mod+Shift+W repeat=false { maximize-window-to-edges; }
 
     Mod+H       { focus-column-left; }
     Mod+J       { focus-window-down; }
@@ -124,8 +122,10 @@ binds {
     Mod+Ctrl+Shift+K { move-column-to-monitor-up; }
     Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
 
+    Mod+Alt+H       { focus-column-left; }
     Mod+Alt+J       { focus-workspace-down; }
     Mod+Alt+K       { focus-workspace-up; }
+    Mod+Alt+L       { focus-column-right; }
     Mod+Alt+Shift+H { move-workspace-up; }
     Mod+Alt+Shift+J { move-column-to-workspace-down; }
     Mod+Alt+Shift+K { move-column-to-workspace-up; }

@@ -13,9 +13,6 @@ export MOZ_ENABLE_WAYLAND=1
 export XDG_SESSION_TYPE=wayland
 export QT_QPA_PLATFORM=wayland
 
-export MANGOHUD=1
-export WINE_FULLSCREEN_FSR=1
-export WINE_FULLSCREEN_FSR_STRENGTH=5
 export AMD_VULKAN_ICD=RADV
 export LIBVA_DRIVER_NAME=radeonsi
 export VDPAU_DRIVER=radeonsi

@@ -65,6 +65,7 @@ shellcheck
 prettier
 tree-sitter
 tree-sitter-cli
+tokei
 
 ollama
 ollama-vulkan
